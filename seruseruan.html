@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 FATAL SECURITY BREACH 🚨</title>
+    <style>
+        body, html {
+            background-color: #050000;
+            color: #00ff33;
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Efek Layar Bergetar Saat Panik */
+        .shake {
+            animation: shake-anim 0.1s infinite;
+        }
+
+        @keyframes shake-anim {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            50% { transform: translate(-1px, 1px) rotate(1deg); }
+            70% { transform: translate(2px, 1px) rotate(0deg); }
+            90% { transform: translate(-1px, -1px) rotate(-1deg); }
+            100% { transform: translate(1px, -2px) rotate(0deg); }
+        }
+
+        .danger-header {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 26px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ff0000;
+            margin-bottom: 25px;
+            animation: pulse 0.6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0.6; transform: scale(1.03); }
+        }
+
+        .console-box {
+            width: 85%;
+            max-width: 650px;
+            height: 55vh;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff0000;
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .text-line {
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .alert-text { color: #ff3333; font-weight: bold; }
+        .warn-text { color: #ffff00; }
+
+        /* --- SCREEN COUNTDOWN MAUT --- */
+        #nightmare-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #1a0000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            border: 10px solid red;
+            box-sizing: border-box;
+        }
+
+        .headline {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            background: red;
+            padding: 10px 20px;
+            width: 100%;
+            box-shadow: 0 0 20px red;
+        }
+
+        .timer {
+            font-size: 90px;
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 0 0 30px #ff0000;
+            margin: 30px 0;
+        }
+
+        .subtext {
+            color: #cccccc;
+            font-size: 14px;
+            text-align: center;
+            max-width: 80%;
+            line-height: 1.6;
+        }
+
+        /* --- SCREEN REVEAL (CANDAAN) --- */
+        #reveal-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: black;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body id="body-main">
+
+    <div class="danger-header" id="header-text">🚨 INTRUSION DETECTED 🚨</div>
+    
+    <div class="console-box">
+        <div id="log-output"></div>
+    </div>
+
+    <!-- Screen Menakutkan (Countdown) -->
+    <div id="nightmare-screen">
+        <div class="headline">YOUR PHONE IS HACKED, DON'T CLOSE !</div>
+        <div class="timer" id="countdown-timer">30</div>
+        <div class="subtext">
+            All partition drives (<span style="color:red">/storage/emulated/0/</span>) are being compressed.<br>
+            Closing this browser or switching apps will result in <span style="color:red; font-weight:bold;">PERMANENT DATA HARD-RESET</span>.<br><br>
+            <span class="warn-text">De-encrypting token validation required...</span>
+        </div>
+    </div>
+
+    <!-- Screen Akhir (Prank Terbongkar) -->
+    <div id="reveal-screen">
+        <h1 style="color: #00ff00; font-size: 50px;">WKWK, PRANK! 😜</h1>
+        <p style="font-size: 18px; max-width: 80%; line-height: 1.6;">
+            Aman, aman! Jantung aman, kan?<br>
+            Gak ada data yang dihapus, gak ada sistem yang diretas.<br>
+            Ini cuma kode tiruan visual buat seru-seruan doang kok. 
+        </p>
+        <button onclick="location.reload()" style="background:#00ff00; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; margin-top:20px;">Mainkan Lagi</button>
+    </div>
+
+    <script>
+        const output = document.getElementById("log-output");
+        const body = document.getElementById("body-main");
+        const nightmareScreen = document.getElementById("nightmare-screen");
+        const revealScreen = document.getElementById("reveal-screen");
+        const timerDisplay = document.getElementById("countdown-timer");
+
+        // Membuat IP Address palsu agar korban merasa terlacak nyata
+        const fakeIP = `192.168.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}`;
+
+        const sequence = [
+            { text: `Target IPv4 Base identified: ${fakeIP}`, delay: 600, class: 'warn-text' },
+            { text: "Locating gateway routing tables...", delay: 500 },
+            { text: "Injecting remote memory buffer overflow...", delay: 700 },
+            { text: "Gaining root access privileges... [GRANTED]", delay: 400 },
+            { text: "WARNING: Device defense layer bypassed.", delay: 300, class: 'alert-text' },
+            { text: "Dumping private media & WhatsApp databases...", delay: 600 },
+            { text: "Broadcasting package extraction payload...", delay: 400 },
+        ];
+
+        let seqIdx = 0;
+        let pct = 0;
+        let countdownValue = 30;
+
+        function runSequence() {
+            if (seqIdx < sequence.length) {
+                const item = sequence[seqIdx];
+                const cls = item.class ? `class="${item.class}"` : "";
+                output.innerHTML += `<div class="text-line" ${cls}>[>] ${item.text}</div>`;
+                seqIdx++;
+                setTimeout(runSequence, item.delay);
+            } else {
+                output.innerHTML += `<br><div class="text-line alert-text" id="load-text">ENCRYPTING INTERNAL STORAGE: 0%</div>`;
+                setTimeout(runProgress, 500);
+            }
+        }
+
+        function runProgress() {
+            const loadText = document.getElementById("load-text");
+            const interval = setInterval(() => {
+                if (pct < 100) {
+                    pct++;
+                    loadText.innerText = `ENCRYPTING INTERNAL STORAGE: ${pct}%`;
+                    
+                    // Di atas 65%, layar mulai bergetar panik
+                    if (pct === 65) {
+                        body.classList.add("shake");
+                        document.getElementById("header-text").innerText = "🚨 SYSTEM OVERHEAT / CRITICAL 🚨";
+                    }
+                } else {
+                    clearInterval(interval);
+                    setTimeout(triggerPanicCountdown, 800);
+                }
+            }, 35);
+        }
+
+        function triggerPanicCountdown() {
+            body.classList.remove("shake");
+            nightmareScreen.style.display = "flex";
+
+            // Hitung mundur dimulai
+            const countdownInterval = setInterval(() => {
+                countdownValue--;
+                timerDisplay.innerText = countdownValue;
+
+                // Efek visual makin kedip saat mendekati angka 15
+                if (countdownValue <= 15) {
+                    timerDisplay.style.color = (countdownValue % 2 === 0) ? "white" : "red";
+                }
+
+                if (countdownValue <= 0) {
+                    clearInterval(countdownInterval);
+                    // Akhiri drama, bongkar kalau ini cuma prank agar korban tidak menangis
+                    showReveal();
+                }
+            }, 1000);
+
+            // Kita set otomatis terbongkar di detik ke-12 biar mereka gak kelamaan panik sampai banting HP
+            setTimeout(() => {
+                clearInterval(countdownInterval);
+                showReveal();
+            }, 15000); // 15 detik di dalam screen seram sudah cukup memicu adrenalin
+        }
+
+        function showReveal() {
+            nightmareScreen.style.display = "none";
+            revealScreen.style.display = "flex";
+        }
+
+        // Jalankan program
+        setTimeout(runSequence, 1000);
+    </script>
+
+</body>
+</html>
